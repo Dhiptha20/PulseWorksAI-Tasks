@@ -14,7 +14,9 @@ import aiRateLimiter from './middlewares/rateLimit.js';
 import { initSocket } from './socket/sockets.js';
 import tasksRouter from './routes/taskRoutes.js';
 import requireAuth from './middlewares/auth.js';
+import dns from 'node:dns';
 
+dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 const app = express();
 const httpServer = createServer(app);
